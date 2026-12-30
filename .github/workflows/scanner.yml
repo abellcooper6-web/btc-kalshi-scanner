@@ -1,0 +1,29 @@
+name: BTC Kalshi Scanner
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "0 */6 * * *"
+
+jobs:
+  scanner:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Extract scanner
+        run: unzip -o btc-kalshi-github-setup.zip -d .
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install dependencies
+        run: pip install -r btc-kalshi-github/requirements.txt
+
+      - name: Run scanner
+        run: timeout 5h45m python -u btc-kalshi-github/kalshi_btc_scanner.py
